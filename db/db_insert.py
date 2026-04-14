@@ -8,7 +8,8 @@ EMPLOYERS = [1740, 3529, 78638, 15478, 2180, 80, 2748, 1057, 3776, 174]
 
 def fill_db():
     api = HHApi()
-    conn = psycopg2.connect(dbname="hh_project", **config())
+    params = config()
+    conn = psycopg2.connect(**params)
 
     for emp_id in EMPLOYERS:
         employer = api.get_employer(emp_id)

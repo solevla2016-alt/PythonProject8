@@ -6,7 +6,8 @@ from config import config
 class DBManager:
 
     def __init__(self):
-        self.conn = psycopg2.connect(dbname="hh_project", **config())
+        params = config()
+        self.conn = psycopg2.connect(**params)
 
     def get_companies_and_vacancies_count(self):
         with self.conn.cursor() as cur:
