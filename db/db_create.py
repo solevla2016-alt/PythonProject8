@@ -4,7 +4,18 @@ from config import config
 
 
 def create_database():
-    conn = psycopg2.connect(dbname="postgres", **config())
+    """Создание базы данных"""
+
+    params = config()
+
+    conn = psycopg2.connect(
+        dbname="postgres",  # подключаемся к системной БД
+        user=params["user"],
+        password=params["password"],
+        host=params["host"],
+        port=params["port"],
+    )
+
     conn.autocommit = True
     cur = conn.cursor()
 
@@ -16,7 +27,11 @@ def create_database():
 
 
 def create_tables():
-    conn = psycopg2.connect(dbname="hh_project", **config())
+    """Создание таблиц"""
+
+    params = config()
+
+    conn = psycopg2.connect(**params)  # тут уже hh_project из ini
     cur = conn.cursor()
 
     cur.execute("""
