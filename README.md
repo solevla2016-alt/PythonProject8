@@ -47,7 +47,7 @@ git clone <ссылка_на_репозиторий>
 cd project
 
 2. Установить зависимости
-pip install -r requirements.txt
+poetry install
 
 3. Настроить подключение к БД
 В файле config.py указать параметры:
@@ -106,6 +106,5 @@ project/
 │   ├── db_insert.py
 │   └── db_manager.py
 │
-├── requirements.txt
 ├── .gitignore
 └── README.md
